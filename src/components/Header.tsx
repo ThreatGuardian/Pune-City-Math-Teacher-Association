@@ -108,7 +108,7 @@ export function Header({ menuOpen, onToggleMenu, menuTriggerRef }: HeaderProps) 
                       aria-hidden="true"
                       className={`absolute inset-0 -z-10 rounded-full transition-colors duration-300 ${
                         darkAppearance
-                          ? 'bg-white/14 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
+                          ? 'bg-white/[0.09]'
                           : 'bg-[#3A3A3A]/[0.075] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]'
                       }`}
                       transition={{

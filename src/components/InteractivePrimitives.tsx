@@ -3,10 +3,7 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
-  useScroll,
   useSpring,
-  useTransform,
-  useVelocity,
 } from 'motion/react';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useIsDesktopFinePointer } from '../motion/config';
@@ -154,8 +151,9 @@ export function SpotlightTiltCard({
 }
 
 /* ============================================================================
-   3. SCROLL-VELOCITY REACTIVE KINETIC EDITORIAL RIBBON
-   Shifts smoothly horizontally & tilts delicately in proportion to scroll speed.
+   3. CONTINUOUS EDITORIAL MARQUEE RIBBON
+   Always glides smoothly in an unbroken horizontal loop (pauses on hover &
+   respects prefers-reduced-motion automatically).
    ============================================================================ */
 
 interface VelocityEditorialRibbonProps {
@@ -168,55 +166,53 @@ export function VelocityEditorialRibbon({
   tone = 'dark',
 }: VelocityEditorialRibbonProps) {
   const reducedMotion = useReducedMotion();
-  const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start end', 'end start'],
-  });
-  const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(scrollVelocity, {
-    stiffness: 180,
-    damping: 32,
-  });
-
-  const x = useTransform(scrollYProgress, [0, 1], ['4%', '-14%']);
-  const skewX = useTransform(smoothVelocity, [-1800, 0, 1800], [5, 0, -5]);
+  const renderSegment = (segmentKey: string) => (
+    <div
+      key={segmentKey}
+      className="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14"
+    >
+      {items.map((label, idx) => (
+        <div
+          key={`${segmentKey}-${label}-${idx}`}
+          className="flex items-center gap-10 sm:gap-14"
+        >
+          <span
+            className={`font-[var(--font-creative)] text-[1.55rem] tracking-normal whitespace-nowrap sm:text-[2.15rem] ${
+              tone === 'dark'
+                ? idx % 2 === 0
+                  ? 'text-[#FFFFFF]/28'
+                  : 'text-[#F4D18B]/38'
+                : idx % 2 === 0
+                  ? 'text-[#3A3A3A]/20'
+                  : 'text-[#52C4C7]/40'
+            }`}
+          >
+            {label}
+          </span>
+          <span
+            className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+              tone === 'dark' ? 'bg-[#52C4C7]/45' : 'bg-[#F1766F]/45'
+            }`}
+          />
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <div
-      ref={containerRef}
       aria-hidden="true"
-      className="overflow-hidden py-5 select-none"
+      className="overflow-hidden py-5 select-none [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]"
     >
-      <motion.div
-        style={reducedMotion ? undefined : { x, skewX }}
-        className="flex w-max items-center gap-8 will-change-transform sm:gap-12"
+      <div
+        className={`flex w-max items-center will-change-transform ${
+          reducedMotion ? '' : 'animate-editorial-marquee'
+        }`}
       >
-        {[...items, ...items].map((label, idx) => (
-          <div key={`${label}-${idx}`} className="flex items-center gap-8 sm:gap-12">
-            <span
-              className={`font-[var(--font-display)] text-[1.45rem] tracking-tight whitespace-nowrap sm:text-[2.1rem] ${
-                tone === 'dark'
-                  ? idx % 2 === 0
-                    ? 'text-[#FFFFFF]/24'
-                    : 'text-[#F4D18B]/32'
-                  : idx % 2 === 0
-                    ? 'text-[#3A3A3A]/18'
-                    : 'text-[#52C4C7]/35'
-              }`}
-            >
-              {label}
-            </span>
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                tone === 'dark' ? 'bg-[#52C4C7]/45' : 'bg-[#F1766F]/45'
-              }`}
-            />
-          </div>
-        ))}
-      </motion.div>
+        {renderSegment('a')}
+        {renderSegment('b')}
+      </div>
     </div>
   );
 }

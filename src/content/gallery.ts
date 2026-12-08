@@ -288,6 +288,8 @@ export interface ScrollTimelineEntry {
   yearGroupMarathi: string;
   monthYearMarathi: string;
   categoryMarathi: string;
+  /** Concise 1-2 word Marathi heading displayed cleanly beside/above the timeline photo */
+  shortTitleMarathi: string;
   titleMarathi: string;
   descriptionMarathi: string;
   /** References an item in VERIFIED_GALLERY_PHOTOS above — swap image URL there in final phases */
@@ -308,6 +310,7 @@ export const SCROLL_TIMELINE_ENTRIES: readonly ScrollTimelineEntry[] = [
     yearGroupMarathi: '२०२२',
     monthYearMarathi: 'जानेवारी २०२२',
     categoryMarathi: 'संकल्पना अभ्यास',
+    shortTitleMarathi: 'संकल्पना सत्र',
     titleMarathi: 'बीजगणित व प्रमेय संकल्पना सत्र',
     descriptionMarathi:
       'शालेय गणितातील मूलभूत प्रमेये आणि तर्कशुद्ध समीकरण मांडणी यावर आधारित अध्यापक अभ्यास सत्राची सुरुवात.',
@@ -321,6 +324,7 @@ export const SCROLL_TIMELINE_ENTRIES: readonly ScrollTimelineEntry[] = [
     yearGroupMarathi: '२०२२',
     monthYearMarathi: 'ऑगस्ट २०२२',
     categoryMarathi: 'अध्यापक कार्यशाळा',
+    shortTitleMarathi: 'अध्यापक कार्यशाळा',
     titleMarathi: 'गणित अध्यापक प्रशिक्षण व भूमिती प्रात्यक्षिक',
     descriptionMarathi:
       'पुणे शहरातील गणित शिक्षकांसाठी वर्ग अध्यापनातील संवादात्मक पद्धती आणि भूमितीय रचना प्रात्यक्षिक कार्यशाळा.',
@@ -334,6 +338,7 @@ export const SCROLL_TIMELINE_ENTRIES: readonly ScrollTimelineEntry[] = [
     yearGroupMarathi: '२०२३',
     monthYearMarathi: 'जानेवारी २०२३',
     categoryMarathi: 'वार्षिक सभा',
+    shortTitleMarathi: 'वार्षिक सभा',
     titleMarathi: 'वार्षिक सर्वसाधारण सभा व अभ्यासक्रम मंथन',
     descriptionMarathi:
       'अध्यापक प्रतिनिधींच्या उपस्थितीत शैक्षणिक उपक्रमांचा आढावा, वार्षिक नियोजन आणि अभ्यास साहित्य चर्चा.',
@@ -347,6 +352,7 @@ export const SCROLL_TIMELINE_ENTRIES: readonly ScrollTimelineEntry[] = [
     yearGroupMarathi: '२०२३',
     monthYearMarathi: 'जुलै २०२३',
     categoryMarathi: 'विद्यार्थी मार्गदर्शन',
+    shortTitleMarathi: 'वर्ग संवाद',
     titleMarathi: 'संवादात्मक वर्ग मार्गदर्शन व आलेख सराव',
     descriptionMarathi:
       'विद्यार्थ्यांमधील गणितीय आत्मविश्वास वाढविण्यासाठी थेट शंका निरसन, आलेख रचना आणि विश्लेषण उपक्रम.',
@@ -360,6 +366,7 @@ export const SCROLL_TIMELINE_ENTRIES: readonly ScrollTimelineEntry[] = [
     yearGroupMarathi: '२०२४',
     monthYearMarathi: 'फेब्रुवारी २०२४',
     categoryMarathi: 'गुणगौरव सोहळा',
+    shortTitleMarathi: 'गुणगौरव सोहळा',
     titleMarathi: 'गुणवंत विद्यार्थी व मार्गदर्शक शिक्षक सन्मान',
     descriptionMarathi:
       'गणित संबोधी, प्राविण्य आणि प्रज्ञा परीक्षांमध्ये उल्लेखनीय यश संपादन करणाऱ्या विद्यार्थ्यांचा व शिक्षकांचा गौरव.',
@@ -373,6 +380,7 @@ export const SCROLL_TIMELINE_ENTRIES: readonly ScrollTimelineEntry[] = [
     yearGroupMarathi: '२०२४',
     monthYearMarathi: 'सप्टेंबर २०२४',
     categoryMarathi: 'अभ्यास साहित्य',
+    shortTitleMarathi: 'ग्रंथसंग्रह',
     titleMarathi: 'शैक्षणिक ग्रंथसंग्रह व संदर्भ पुस्तिका उपक्रम',
     descriptionMarathi:
       'गणित शिक्षक व अभ्यासकांसाठी संदर्भ ग्रंथ, प्रश्नसंच आणि संकल्पनात्मक मार्गदर्शिका संकलनाचा विस्तार.',
@@ -386,6 +394,7 @@ export const SCROLL_TIMELINE_ENTRIES: readonly ScrollTimelineEntry[] = [
     yearGroupMarathi: '२०२५',
     monthYearMarathi: 'जानेवारी २०२५',
     categoryMarathi: 'स्पर्धा परीक्षा',
+    shortTitleMarathi: 'परीक्षा नियोजन',
     titleMarathi: 'परीक्षा आराखडा व प्रश्नपत्रिका नियोजन बैठक',
     descriptionMarathi:
       'चार स्तरीय गणित स्पर्धा परीक्षांसाठी प्रश्ननिर्मिती, मूल्यांकन निकष आणि शैक्षणिक दर्जा संवर्धन बैठक.',
@@ -399,6 +408,7 @@ export const SCROLL_TIMELINE_ENTRIES: readonly ScrollTimelineEntry[] = [
     yearGroupMarathi: '२०२५',
     monthYearMarathi: 'ऑक्टोबर २०२५',
     categoryMarathi: 'वार्षिक संमेलन',
+    shortTitleMarathi: 'वार्षिक संमेलन',
     titleMarathi: 'वार्षिक गणित अध्यापक संमेलन व शैक्षणिक संवाद',
     descriptionMarathi:
       'पुणे शहरातील गणित अध्यापक, मार्गदर्शक आणि अभ्यासक यांचा एकत्रित शैक्षणिक संवाद व भावी उपक्रम संकल्प.',
