@@ -1,0 +1,397 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   LOCAL MARATHI FONT REGISTRY (@font-face)
+   Wired directly to the supplied TTF files in /public/fonts/.
+   `unicode-range: U+0900-097F` scopes these faces strictly to Unicode
+   Devanagari so legacy non-Unicode ASCII glyph tables never corrupt numbers,
+   URLs, or Latin metadata; Tiro Devanagari Marathi & provisional Noto Sans
+   Devanagari provide seamless Unicode Marathi rendering until Unicode-mapped
+   WOFF2/OTF builds of the local faces are supplied.
+   ========================================================================== */
+
+@font-face {
+  font-family: "AMS Aditya";
+  src: url("/fonts/AMS Aaditya Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "Aman Normal";
+  src: url("/fonts/Aman Normal.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "AMS Barakhadi 1";
+  src: url("/fonts/AMS Barakhadi 1 Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+
+/* ==========================================================================
+   VERIFIED SAF INDIA COLOUR SYSTEM & 4PX SPACING ARCHITECTURE
+   ========================================================================== */
+
+@theme {
+  --color-canvas: #ffffff;
+  --color-surface-subtle: #fbfbfc;
+  --color-surface-sand: #f4d18b;
+  --color-surface-obsidian: #1b1c20;
+  --color-surface-obsidian-elevated: #24262b;
+
+  --color-brand-coral: #f1766f;
+  --color-brand-coral-hover: #f17770;
+  --color-brand-teal: #52c4c7;
+  --color-brand-teal-deep: #5dc0c7;
+  --color-brand-amber: #f4be58;
+
+  --color-ink-primary: #3a3a3a;
+  --color-ink-nav: #343434;
+  --color-ink-secondary: #65615f;
+  --color-ink-muted: #767676;
+
+  --color-border-hairline: #eeeeee;
+  --color-border-strong: #dedede;
+
+  --font-display: "AMS Aditya", "Tiro Devanagari Marathi", "Noto Serif Devanagari", serif;
+  --font-heading: "Aman Normal", "Noto Serif Devanagari", "Tiro Devanagari Marathi", serif;
+  --font-accent: "AMS Barakhadi 1", "Tiro Devanagari Marathi", "Noto Serif Devanagari", serif;
+  --font-body: "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --color-canvas: #ffffff;
+  --color-surface-subtle: #fbfbfc;
+  --color-surface-sand: #f4d18b;
+  --color-surface-obsidian: #1b1c20;
+  --color-surface-obsidian-elevated: #24262b;
+
+  --color-brand-coral: #f1766f;
+  --color-brand-coral-hover: #f17770;
+  --color-brand-teal: #52c4c7;
+  --color-brand-teal-deep: #5dc0c7;
+  --color-brand-amber: #f4be58;
+
+  --color-ink-primary: #3a3a3a;
+  --color-ink-nav: #343434;
+  --color-ink-secondary: #65615f;
+  --color-ink-muted: #767676;
+
+  --color-border-hairline: #eeeeee;
+  --color-border-strong: #dedede;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  --container-max: 1320px;
+  --header-height: 76px;
+}
+
+/* ==========================================================================
+   BASE EDITORIAL DEFAULTS (MARATHI-FIRST SOPHISTICATED H1 -> H2 -> BODY)
+   ========================================================================== */
+
+html {
+  background-color: var(--color-canvas);
+  color: var(--color-ink-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink-primary);
+  line-height: 1.84;
+  overflow-x: clip;
+}
+
+/* Balanced headlines with generous Devanagari matra/shirorekha breathing room */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+/* 1. Hero Masthead H1 (AMS Aditya / Tiro Devanagari Marathi) */
+.type-masthead {
+  font-family: var(--font-display);
+  font-size: clamp(2.55rem, 5.4vw, 4.85rem);
+  line-height: 1.22;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* 2. Section Primary Heading H1 (Monumental Editorial Display) */
+.type-section-h1,
+.type-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.7vw, 3.35rem);
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+/* 3. Section Secondary Heading H2 (Refined Editorial Serif Sub-heading) */
+.type-section-h2,
+.type-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.22rem, 1.72vw, 1.58rem);
+  line-height: 1.48;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+/* 4. Card / Item Heading H3 (Aman Normal / Noto Serif Devanagari) */
+.type-subheading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 1.32vw, 1.28rem);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* 5. Selective Typographic Accent / Devanagari Numerals & Dates (AMS Barakhadi 1) */
+.type-accent {
+  font-family: var(--font-accent);
+  font-size: clamp(1.08rem, 1.35vw, 1.32rem);
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+/* 6. Lead Editorial Prose (Noto Sans Devanagari) */
+.type-lead {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.08vw, 1.06rem);
+  line-height: 1.88;
+  font-weight: 400;
+}
+
+/* 7. Regular Body Prose & Metadata (Noto Sans Devanagari) */
+.type-body {
+  font-family: var(--font-body);
+  font-size: 0.99rem;
+  line-height: 1.88;
+  font-weight: 400;
+}
+
+.type-meta {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+/* Consistent editorial container aligned to 1320px */
+.editorial-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(20px, 4vw, 48px);
+  padding-right: clamp(20px, 4vw, 48px);
+}
+
+/* ==========================================================================
+   APPLE-GRADE LIQUID GLASS MORPHISM SURFACES (LIGHT & DARK)
+   Ultra-clean specular top highlights, subtle chromatic backdrop saturation,
+   and crisp hairline luminance edges without muddy grey box artifacts.
+   ========================================================================== */
+
+.glass-nav-light {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(251, 251, 252, 0.66) 100%
+  );
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(58, 58, 58, 0.05),
+    0 12px 38px -12px rgba(24, 24, 28, 0.14),
+    0 2px 8px -2px rgba(24, 24, 28, 0.06);
+}
+
+.glass-nav-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(38, 40, 46, 0.74) 0%,
+    rgba(25, 26, 30, 0.66) 100%
+  );
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.32),
+    0 16px 42px -12px rgba(0, 0, 0, 0.52),
+    0 2px 10px -2px rgba(0, 0, 0, 0.28);
+}
+
+.glass-panel-light {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(251, 251, 252, 0.56) 100%
+  );
+  backdrop-filter: blur(20px) saturate(175%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  border: 1px solid rgba(58, 58, 58, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 14px 40px -18px rgba(24, 24, 28, 0.12);
+}
+
+.glass-panel-sand {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 250, 238, 0.58) 0%,
+    rgba(244, 209, 139, 0.34) 100%
+  );
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.76),
+    0 12px 34px -16px rgba(58, 44, 16, 0.14);
+}
+
+.glass-panel-dark {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.035) 100%
+  );
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 18px 48px -20px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   3D SKETCH CHRONICLE BOOK HELPERS
+   ========================================================================== */
+
+.book-stage-perspective {
+  perspective: 2200px;
+  perspective-origin: 50% 48%;
+}
+
+.book-paper-surface {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(244, 209, 139, 0.14), transparent 52%),
+    radial-gradient(circle at 82% 88%, rgba(82, 196, 199, 0.08), transparent 48%),
+    linear-gradient(180deg, #fcf9f2 0%, #f7f1e3 100%);
+}
+
+.book-gutter-left {
+  background: linear-gradient(
+    90deg,
+    transparent 82%,
+    rgba(36, 30, 22, 0.07) 94%,
+    rgba(36, 30, 22, 0.18) 100%
+  );
+}
+
+.book-gutter-right {
+  background: linear-gradient(
+    90deg,
+    rgba(36, 30, 22, 0.18) 0%,
+    rgba(36, 30, 22, 0.07) 6%,
+    transparent 18%
+  );
+}
+
+/* ==========================================================================
+   WCAG 2.1 AA/AAA FOCUS OUTLINES (SURFACE-AWARE CONTRAST)
+   ========================================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--color-ink-primary);
+  outline-offset: 3px;
+}
+
+[data-surface="dark"] :focus-visible,
+[data-surface="dark"]:focus-visible {
+  outline: 2px solid var(--color-surface-sand);
+  outline-offset: 3px;
+}
+
+/* Quiet editorial link underline transition (Coral used strictly as graphic indicator) */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-brand-coral);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-link:focus-visible::after,
+.editorial-link[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .editorial-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+/* Clean horizontal scroll rails on compact mobile viewports */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
