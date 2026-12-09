@@ -1,9 +1,9 @@
 /**
- * CMS-ready structured content contracts for Pune Shahar Ganit Adhyapak Mandal.
+ * CMS-ready structured content contracts for Pune Shahar Ganit Adhyapak Sangh.
  *
  * Strict Editorial Governance:
  * - Every institutional record carries explicit `scope` ('pune' | 'mgam') so
- *   Pune Mandal information is never conflated with state-level MGAM records.
+ *   Pune Sangh information is never conflated with state-level MGAM records.
  * - Every record carries `status` ('verified' | 'unpublished'). Public views
  *   render ONLY `status === 'verified'` records.
  */
@@ -100,8 +100,10 @@ export interface ExamFaqItem {
 
 export interface CommitteeMember {
   id: string;
+  indexMarathi?: string;
   fullNameMarathi: string;
   designationMarathi: string;
+  schoolMarathi?: string;
   divisionMarathi?: string;
   responsibilityMarathi?: string;
   tenureMarathi?: string;

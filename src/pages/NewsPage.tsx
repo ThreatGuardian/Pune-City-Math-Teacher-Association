@@ -54,7 +54,7 @@ export default function NewsPage() {
         indexMarathi="०७"
         subtitleMarathi="अधिकृत सूचना व परिपत्रके"
         titleMarathi="बातम्या व सूचना"
-        leadMarathi="गणित अध्यापक मंडळ व महाराष्ट्र गणित अध्यापक महामंडळ यांच्या अधिकृत सूचना, निकाल संदर्भ व परिपत्रकांची पडताळलेली सूची."
+        leadMarathi="पुणे शहर गणित अध्यापक संघ व महाराष्ट्र गणित अध्यापक महामंडळ यांच्या अधिकृत सूचना, निकाल संदर्भ व परिपत्रकांची पडताळलेली सूची."
       />
 
       {/* Scope Filter Bar */}
@@ -68,7 +68,7 @@ export default function NewsPage() {
             {(
               [
                 { id: 'all', label: 'सर्व सूचना' },
-                { id: 'pune', label: 'पुणे शहर मंडळ' },
+                { id: 'pune', label: 'पुणे शहर संघ' },
                 { id: 'mgam', label: 'महाराष्ट्र महामंडळ (MGAM)' },
               ] as { id: NewsScopeFilter; label: string }[]
             ).map((tab) => {
@@ -204,10 +204,10 @@ export default function NewsPage() {
             ) : (
               <div className="max-w-[680px] border-t border-b border-[var(--color-border-hairline)] py-12">
                 <h2 className="font-heading text-[1.3rem] text-[var(--color-ink-primary)]">
-                  पुणे शहर मंडळाची नवीन अधिकृत सूचना सध्या प्रकाशित नाही
+                  पुणे शहर संघाची नवीन अधिकृत सूचना सध्या प्रकाशित नाही
                 </h2>
                 <p className="type-body mt-3 text-[var(--color-ink-secondary)]">
-                  पुणे शहर गणित अध्यापक मंडळामार्फत अधिकृत परिपत्रक किंवा स्थानिक सूचना जारी
+                  पुणे शहर गणित अध्यापक संघामार्फत अधिकृत परिपत्रक किंवा स्थानिक सूचना जारी
                   केल्यानंतर त्या येथे तारीख व संदर्भ दस्तऐवजासह प्रकाशित केल्या जातील. राज्यस्तरीय
                   अद्यतनांसाठी ‘महाराष्ट्र महामंडळ (MGAM)’ विभाग निवडा.
                 </p>

@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { PageIntro } from '../components/PageIntro';
 import { CONTACT_PAGE_CONFIG, MGAM_PARENT_CONTACTS } from '../content/contact';
+import { SITE_IDENTITY } from '../content/navigation';
 import { EditorialReveal } from '../motion/primitives';
 
 interface ContactFormValues {
@@ -130,14 +131,14 @@ export default function ContactPage() {
       <section className="editorial-container py-16 sm:py-24">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
           {/* LEFT COLUMN — Verified Parent Contacts & Pune Contact Verification Governance */}
-          <EditorialReveal className="space-y-12 lg:col-span-5">
+          <EditorialReveal className="min-w-0 space-y-12 lg:col-span-5">
             {/* Pune Mandal Official Contact Status (No Invented Address/Phone/Map) */}
             <div>
               <p className="text-[0.825rem] text-[var(--color-brand-teal-deep)]">
                 पुणे शहर स्तर
               </p>
               <h2 className="type-heading mt-2 text-[var(--color-ink-primary)]">
-                पुणे शहर गणित अध्यापक मंडळ
+                {SITE_IDENTITY.nameMarathi}
               </h2>
               <div className="mt-5 border border-[var(--color-border-hairline)] bg-[var(--color-surface-subtle)] p-6">
                 <p className="text-[0.95rem] leading-[1.8] text-[var(--color-ink-secondary)]">
@@ -166,7 +167,7 @@ export default function ContactPage() {
                         {channel.personNameMarathi}
                       </dd>
                     )}
-                    <dd className="mt-1 text-[0.95rem] leading-[1.7] text-[var(--color-ink-secondary)] break-words">
+                    <dd className="mt-1 text-[0.95rem] leading-[1.7] text-[var(--color-ink-secondary)] [overflow-wrap:anywhere]">
                       {channel.detailMarathi}
                     </dd>
                     {channel.timingsMarathi && (
@@ -195,7 +196,7 @@ export default function ContactPage() {
           </EditorialReveal>
 
           {/* RIGHT COLUMN — Accessible Marathi Contact Form (Steady, Zero Input Distraction) */}
-          <div className="lg:col-span-7 lg:pl-6">
+          <div className="min-w-0 lg:col-span-7 lg:pl-6">
             <p className="text-[0.825rem] text-[var(--color-ink-muted)]">
               चौकशी व संदेश नोंदणी
             </p>

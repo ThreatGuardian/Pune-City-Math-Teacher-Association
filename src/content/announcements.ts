@@ -7,7 +7,7 @@ import type { AnnouncementEntry } from './types';
  * - Zero fabricated announcements, artificial dates, or invented Pune notices.
  * - Only verified official references from https://mgam.co.in/ carry `status: 'verified'`
  *   and are explicitly attributed to Maharashtra Ganit Adhyapak Mahamandal.
- * - Future Pune Mandal circulars plug directly into this typed array with `scope: 'pune'`.
+ * - Future Pune Sangh circulars plug directly into this typed array with `scope: 'pune'`.
  */
 
 export const VERIFIED_ANNOUNCEMENTS: readonly AnnouncementEntry[] = [
@@ -62,12 +62,12 @@ export const VERIFIED_ANNOUNCEMENTS: readonly AnnouncementEntry[] = [
   },
   {
     id: 'pune-local-notice-pending',
-    titleMarathi: 'पुणे शहर मंडळाच्या स्थानिक सूचना',
+    titleMarathi: 'पुणे शहर संघाच्या स्थानिक सूचना',
     shortDescriptionMarathi:
-      'पुणे शहर मंडळाच्या अधिकृत सूचना पडताळणीनंतर येथे प्रकाशित केल्या जातील.',
+      'पुणे शहर संघाच्या अधिकृत सूचना पडताळणीनंतर येथे प्रकाशित केल्या जातील.',
     fullBodyMarathi: [],
     categoryMarathi: 'पुणे शहर सूचना',
-    organisingBodyMarathi: 'पुणे शहर गणित अध्यापक मंडळ',
+    organisingBodyMarathi: 'पुणे शहर गणित अध्यापक संघ',
     scope: 'pune',
     status: 'unpublished',
   },

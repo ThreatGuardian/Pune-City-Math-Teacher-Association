@@ -53,7 +53,7 @@ export function KineticIdentityPanels({ pillars }: KineticIdentityPanelsProps) {
     <div
       className="mt-14 flex flex-col gap-4 lg:mt-20 lg:h-[430px] lg:flex-row lg:gap-5"
       role="region"
-      aria-label="मंडळाचे प्रमुख स्तंभ"
+      aria-label="संघाचे प्रमुख स्तंभ"
     >
       {pillars.map((pillar, idx) => {
         const isActive = activeIndex === idx;

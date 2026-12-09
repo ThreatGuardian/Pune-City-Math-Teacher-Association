@@ -25,14 +25,14 @@ export default function CommitteePage() {
         leadMarathi={COMMITTEE_INTRO.leadMarathi}
       />
 
-      {/* Section 1: Pune Shahar Ganit Adhyapak Mandal Committee (Strict Unpublished Governance) */}
+      {/* Section 1: Pune Shahar Ganit Adhyapak Sangh Committee */}
       <section
         aria-labelledby="pune-committee-heading"
         className="border-b border-[var(--color-border-hairline)] py-16 sm:py-24"
       >
-        <EditorialReveal className="editorial-container">
+        <div className="editorial-container">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
+            <EditorialReveal className="lg:col-span-4">
               <p className="text-[0.825rem] text-[var(--color-brand-teal-deep)]">
                 पुणे शहर स्तर
               </p>
@@ -40,38 +40,54 @@ export default function CommitteePage() {
                 id="pune-committee-heading"
                 className="type-heading mt-3 text-[var(--color-ink-primary)]"
               >
-                पुणे शहर गणित अध्यापक मंडळ कार्यकारिणी
+                {SITE_IDENTITY.nameMarathi} कार्यकारिणी
               </h2>
-            </div>
+            </EditorialReveal>
 
             <div className="lg:col-span-8">
               {verifiedPuneMembers.length > 0 ? (
                 <ul className="divide-y divide-[var(--color-border-hairline)] border-t border-b border-[var(--color-border-hairline)]">
-                  {verifiedPuneMembers.map((member) => (
-                    <li
-                      key={member.id}
-                      className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-12 sm:items-baseline"
-                    >
-                      <div className="sm:col-span-5">
-                        <p className="font-heading text-[1.2rem] text-[var(--color-ink-primary)]">
-                          {member.fullNameMarathi}
-                        </p>
-                        {member.tenureMarathi && (
-                          <p className="mt-1 text-[0.825rem] text-[var(--color-ink-muted)]">
-                            कार्यकाळ · {member.tenureMarathi}
+                  {verifiedPuneMembers.map((member, idx) => (
+                    <li key={member.id}>
+                      <EditorialStaggerItem
+                        index={idx}
+                        staggerStep={0.045}
+                        maxDelay={0.22}
+                        className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                      >
+                        <div className="sm:col-span-5">
+                          <div className="flex items-baseline gap-3">
+                            {member.indexMarathi && (
+                              <span className="type-meta shrink-0 text-[var(--color-brand-teal-deep)] tabular-nums">
+                                {member.indexMarathi}
+                              </span>
+                            )}
+                            <p className="font-heading text-[1.18rem] text-[var(--color-ink-primary)]">
+                              {member.fullNameMarathi}
+                            </p>
+                          </div>
+                          {member.tenureMarathi && (
+                            <p className="mt-1 text-[0.825rem] text-[var(--color-ink-muted)]">
+                              कार्यकाळ · {member.tenureMarathi}
+                            </p>
+                          )}
+                        </div>
+                        <div className="sm:col-span-7">
+                          <p className="text-[0.975rem] text-[var(--color-ink-primary)]">
+                            {member.designationMarathi}
                           </p>
-                        )}
-                      </div>
-                      <div className="sm:col-span-7">
-                        <p className="text-[0.975rem] text-[var(--color-ink-primary)]">
-                          {member.designationMarathi}
-                        </p>
-                        {member.responsibilityMarathi && (
-                          <p className="mt-1 text-[0.9rem] text-[var(--color-ink-secondary)]">
-                            {member.responsibilityMarathi}
-                          </p>
-                        )}
-                      </div>
+                          {member.schoolMarathi && (
+                            <p className="mt-1 text-[0.9rem] text-[var(--color-ink-secondary)]">
+                              {member.schoolMarathi}
+                            </p>
+                          )}
+                          {member.responsibilityMarathi && (
+                            <p className="mt-1 text-[0.9rem] text-[var(--color-ink-secondary)]">
+                              {member.responsibilityMarathi}
+                            </p>
+                          )}
+                        </div>
+                      </EditorialStaggerItem>
                     </li>
                   ))}
                 </ul>
@@ -98,7 +114,7 @@ export default function CommitteePage() {
               )}
             </div>
           </div>
-        </EditorialReveal>
+        </div>
       </section>
 
       {/* Section 2: Verified Parent Organisation (MGAM) State-Level Office-Bearers */}

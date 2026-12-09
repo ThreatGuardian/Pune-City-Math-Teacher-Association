@@ -4,10 +4,10 @@ import type { ActivityEntry } from './types';
  * Activities & Programmes Content Registry
  *
  * Strictly separates:
- *   A. पुणे शहर मंडळाचे उपक्रम (scope: 'pune')
+ *   A. पुणे शहर संघाचे उपक्रम (scope: 'pune')
  *   B. महाराष्ट्र गणित अध्यापक महामंडळाचे उपक्रम (scope: 'mgam')
  *
- * No Maharashtra-level MGAM event is ever labelled as a Pune Mandal activity.
+ * No Maharashtra-level MGAM event is ever labelled as a Pune Sangh activity.
  * Unverified Pune dates/locations remain unpublished (`status: 'unpublished'`).
  */
 
@@ -101,14 +101,14 @@ export const ACTIVITIES_CATALOG: readonly ActivityEntry[] = [
     status: 'verified',
   },
 
-  // Unpublished Pune Mandal event slot (stays hidden in public feed until verified)
+  // Unpublished Pune Sangh event slot (stays hidden in public feed until verified)
   {
     id: 'pune-activity-pending-slot',
-    titleMarathi: 'पुणे शहर मंडळाचे सत्यापित वार्षिक उपक्रम',
+    titleMarathi: 'पुणे शहर संघाचे सत्यापित वार्षिक उपक्रम',
     categoryMarathi: 'पुणे शहर उपक्रम',
     descriptionMarathi:
-      'पुणे शहर मंडळाच्या विशिष्ट दिनांक, स्थळ व उपक्रम अहवालाची अधिकृत माहिती पडताळणी प्रक्रियेत आहे.',
-    organisingBodyMarathi: 'पुणे शहर गणित अध्यापक मंडळ',
+      'पुणे शहर संघाच्या विशिष्ट दिनांक, स्थळ व उपक्रम अहवालाची अधिकृत माहिती पडताळणी प्रक्रियेत आहे.',
+    organisingBodyMarathi: 'पुणे शहर गणित अध्यापक संघ',
     scope: 'pune',
     status: 'unpublished',
   },

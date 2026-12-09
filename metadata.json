@@ -1,6 +1,6 @@
 {
-  "name": "पुणे शहर गणित अध्यापक मंडळ — Pune Shahar Ganit Adhyapak Mandal",
-  "description": "पुणे शहर गणित अध्यापक मंडळ (महाराष्ट्र गणित अध्यापक महामंडळ संलग्न) — गणित शिक्षण, अध्यापक विकास, उपक्रम आणि परीक्षांची अधिकृत मराठी माहिती.",
+  "name": "पुणे शहर गणित अध्यापक संघ — Pune Shahar Ganit Adhyapak Sangh",
+  "description": "पुणे शहर गणित अध्यापक संघ (महाराष्ट्र गणित अध्यापक महामंडळ संलग्न) — गणित शिक्षण, अध्यापक विकास, उपक्रम आणि परीक्षांची अधिकृत मराठी माहिती.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -117,6 +117,7 @@ html {
   color: var(--color-ink-primary);
   font-family: var(--font-body);
   font-size: 16px;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -224,11 +225,9 @@ h4 {
    ========================================================================== */
 
 .glass-nav-light {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.78) 0%,
-    rgba(251, 251, 252, 0.66) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(251, 251, 252, 0.66) 100%);
   backdrop-filter: blur(24px) saturate(190%);
   -webkit-backdrop-filter: blur(24px) saturate(190%);
   border: 1px solid rgba(255, 255, 255, 0.72);
@@ -251,11 +250,9 @@ h4 {
 }
 
 .glass-panel-light {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.74) 0%,
-    rgba(251, 251, 252, 0.56) 100%
-  );
+  background: linear-gradient(145deg,
+      rgba(255, 255, 255, 0.74) 0%,
+      rgba(251, 251, 252, 0.56) 100%);
   backdrop-filter: blur(20px) saturate(175%);
   -webkit-backdrop-filter: blur(20px) saturate(175%);
   border: 1px solid rgba(58, 58, 58, 0.08);
@@ -265,11 +262,9 @@ h4 {
 }
 
 .glass-panel-sand {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 250, 238, 0.58) 0%,
-    rgba(244, 209, 139, 0.34) 100%
-  );
+  background: linear-gradient(145deg,
+      rgba(255, 250, 238, 0.58) 0%,
+      rgba(244, 209, 139, 0.34) 100%);
   backdrop-filter: blur(18px) saturate(165%);
   -webkit-backdrop-filter: blur(18px) saturate(165%);
   border: 1px solid rgba(255, 255, 255, 0.52);
@@ -279,11 +274,9 @@ h4 {
 }
 
 .glass-panel-dark {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.085) 0%,
-    rgba(255, 255, 255, 0.035) 100%
-  );
+  background: linear-gradient(145deg,
+      rgba(255, 255, 255, 0.085) 0%,
+      rgba(255, 255, 255, 0.035) 100%);
   backdrop-filter: blur(22px) saturate(170%);
   -webkit-backdrop-filter: blur(22px) saturate(170%);
   border: 1px solid rgba(255, 255, 255, 0.13);
@@ -300,6 +293,7 @@ h4 {
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-50%, 0, 0);
   }
@@ -361,6 +355,100 @@ h4 {
   }
 }
 
+/* Hide visual scrollbars across document and scroll containers while preserving scrolling */
+html,
+body,
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Full-screen editorial menu viewport fit (100dvh with 100vh fallback + safe-area insets) */
+.menu-viewport-shell {
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.menu-inner-stage {
+  padding-top: 84px;
+  padding-bottom: 18px;
+}
+
+@media (min-width: 640px) {
+  .menu-inner-stage {
+    padding-top: 96px;
+    padding-bottom: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .menu-inner-stage {
+    padding-top: 108px;
+    padding-bottom: 36px;
+  }
+}
+
+@media (max-height: 760px) and (max-width: 1023px) {
+  .menu-inner-stage {
+    padding-top: 74px;
+    padding-bottom: 12px;
+  }
+
+  .menu-nav-link {
+    min-height: 40px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .menu-aside-stack > * + * {
+    margin-top: 8px;
+  }
+
+  .menu-aside-affiliation {
+    padding-top: 8px;
+  }
+}
+
+@media (max-height: 620px) {
+  .menu-inner-stage {
+    padding-top: 72px;
+    padding-bottom: 10px;
+  }
+
+  .menu-nav-link {
+    min-height: 34px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+
+  .menu-nav-label {
+    font-size: clamp(0.98rem, 2.8vw, 1.85rem);
+    line-height: 1.2;
+  }
+
+  .menu-aside-stack > * + * {
+    margin-top: 6px;
+  }
+
+  .menu-aside-affiliation {
+    padding-top: 6px;
+  }
+}
+
 /* Clean horizontal scroll rails on compact mobile viewports */
 .no-scrollbar {
   -ms-overflow-style: none;
@@ -373,6 +461,7 @@ h4 {
 
 /* Respect reduced motion globally */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

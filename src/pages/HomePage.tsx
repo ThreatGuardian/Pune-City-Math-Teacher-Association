@@ -30,7 +30,7 @@ const KINETIC_RIBBON_TERMS = [
   'गणित प्रज्ञा',
   'अध्यापक कार्यशाळा',
   'राज्य अधिवेशन',
-  'पुणे शहर मंडळ',
+  'पुणे शहर संघ',
 ] as const;
 
 const PUNE_SPATIAL_LAYOUT = [
@@ -303,7 +303,7 @@ export default function HomePage() {
                 className="lg:col-span-6 will-change-transform"
               >
                 <p className="type-body max-w-[54ch] text-[#FFFFFF]/78">
-                  पुणे शहर मंडळातर्फे राबविले जाणारे प्रमुख शैक्षणिक उपक्रम,
+                  पुणे शहर संघातर्फे राबविले जाणारे प्रमुख शैक्षणिक उपक्रम,
                   कार्यशाळा आणि परीक्षा मार्गदर्शन.
                 </p>
               </div>

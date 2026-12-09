@@ -44,7 +44,7 @@ export default function AboutPage() {
               as="h2"
               className="type-heading text-[var(--color-ink-primary)]"
             >
-              पुणे शहर गणित अध्यापक मंडळ
+              {SITE_IDENTITY.nameMarathi}
             </MaskedHeading>
             <div className="mt-6 space-y-5 type-body text-[var(--color-ink-secondary)]">
               {ABOUT_PAGE_CONTENT.puneMandateParagraphs.map((para, idx) => (

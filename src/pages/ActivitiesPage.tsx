@@ -42,7 +42,7 @@ export default function ActivitiesPage() {
         indexMarathi="०३"
         subtitleMarathi="अध्यापक विकास, कार्यशाळा व शैक्षणिक उपक्रम"
         titleMarathi="उपक्रम व कार्यक्रम"
-        leadMarathi="पुणे शहर मंडळाचे स्थानिक शैक्षणिक उपक्रम आणि महाराष्ट्र गणित अध्यापक महामंडळाचे राज्यस्तरीय उपक्रम येथे स्पष्टपणे स्वतंत्र विभागले आहेत."
+        leadMarathi="पुणे शहर संघाचे स्थानिक शैक्षणिक उपक्रम आणि महाराष्ट्र गणित अध्यापक महामंडळाचे राज्यस्तरीय उपक्रम येथे स्पष्टपणे स्वतंत्र विभागले आहेत."
       />
 
       {/* Interactive Scope Filter Bar */}
@@ -55,7 +55,7 @@ export default function ActivitiesPage() {
             {(
               [
                 { id: 'all', label: 'दोन्ही स्तर' },
-                { id: 'pune', label: 'अ. पुणे शहर मंडळ' },
+                { id: 'pune', label: 'अ. पुणे शहर संघ' },
                 { id: 'mgam', label: 'ब. महाराष्ट्र महामंडळ (MGAM)' },
               ] as { id: ScopeFilter; label: string }[]
             ).map((tab) => {
@@ -88,7 +88,7 @@ export default function ActivitiesPage() {
           exit={reducedMotion ? undefined : { opacity: 0, y: -6 }}
           transition={{ duration: MOTION_DURATION.ui + 0.06, ease: EASE_EDITORIAL }}
         >
-          {/* SECTION A — पुणे शहर मंडळाचे उपक्रम */}
+          {/* SECTION A — पुणे शहर संघाचे उपक्रम */}
           {(scopeFilter === 'all' || scopeFilter === 'pune') && (
             <section
               aria-labelledby="pune-activities-heading"
@@ -104,7 +104,7 @@ export default function ActivitiesPage() {
                       id="pune-activities-heading"
                       className="type-heading mt-3 text-[var(--color-ink-primary)]"
                     >
-                      पुणे शहर मंडळाचे उपक्रम
+                      पुणे शहर संघाचे उपक्रम
                     </h2>
                     <p className="type-body mt-4 text-[var(--color-ink-secondary)]">
                       पुणे शहरातील गणित अध्यापक व शाळांसाठी कार्यक्षेत्रातील प्रमुख शैक्षणिक घटक.
@@ -141,7 +141,7 @@ export default function ActivitiesPage() {
                         className="mt-8 bg-[var(--color-surface-subtle)] border border-[var(--color-border-hairline)] p-6 sm:p-7"
                       >
                         <p className="text-[0.95rem] leading-[1.8] text-[var(--color-ink-secondary)]">
-                          पुणे शहर मंडळाच्या विशिष्ट दिनांक, स्थळ आणि छायाचित्रांसह उपक्रम नोंदी
+                          पुणे शहर संघाच्या विशिष्ट दिनांक, स्थळ आणि छायाचित्रांसह उपक्रम नोंदी
                           अधिकृत पडताळणीनंतर येथे प्रकाशित केल्या जातील. राज्यस्तरीय महामंडळ
                           कार्यक्रम स्वतंत्रपणे विभाग ब मध्ये दर्शविले आहेत.
                         </p>
